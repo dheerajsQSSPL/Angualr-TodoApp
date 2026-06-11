@@ -57,4 +57,6 @@ export class App {
     const text = this.todos().find((_, i) => i === index)?.text || '';
     this.newTodo.set(text);
   }
+
+  
 }
