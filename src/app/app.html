@@ -1,23 +1,36 @@
-<h2>Todo App</h2>
+<h2 class="title">Todo App</h2>
 
-<input placeholder="Write Something..."
-   [value] = "newTodo()"
-   (input) = "newTodo.set($event.target.value)"
-   >
+<div class="todo-container">
+  <div class="input-section">
+    <input
+      class="todo-input"
+      placeholder="Write Something..."
+      [value]="newTodo()"
+      (input)="newTodo.set($event.target.value)"
+    />
 
-<button (click)="addTodo()">Add</button>
-<hr>
-<ul>
-  @for(todo of todos();track $index){
-    <li>
-      <span>{{$index+1}}</span>
-      <span 
-      (click)="toggleTodo($index)"
-      [style.text-decoration] = "todo.done ? 'line-through' : 'none'"
-      >
-      {{todo.text}}
-    </span>
-    <button (click)="deleteTodo($index)">Delete</button>
-    </li>
-  }
-</ul>
+    <button class="add-btn" (click)="addTodo()">Add</button>
+  </div>
+
+  <hr />
+
+  <ul class="todo-list">
+    @for(todo of todos(); track $index){
+      <li class="todo-item">
+        <span class="index">{{$index + 1}}</span>
+
+        <span
+          class="todo-text"
+          (click)="toggleTodo($index)"
+          [class.completed]="todo.done"
+        >
+          {{todo.text}}
+        </span>
+
+        <button class="delete-btn" (click)="deleteTodo($index)">
+          Delete
+        </button>
+      </li>
+    }
+  </ul>
+</div>
