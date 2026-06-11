@@ -12,6 +12,11 @@ export class App {
   btn = signal('Add')
   todos = signal<{ text: string, done: boolean }[]>([])
   editIndex = signal<number>(Number(-1))
+  isDark = signal(false);
+
+  toggleTheme() {
+    this.isDark.update(v => !v);
+  }
   addTodo() {
     const text = this.newTodo().trim();
 
@@ -58,5 +63,5 @@ export class App {
     this.newTodo.set(text);
   }
 
-  
+
 }

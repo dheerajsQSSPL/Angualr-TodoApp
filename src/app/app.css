@@ -6,7 +6,125 @@
   padding: 40px 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
+/* Base */
+:host {
+  display: block;
+  min-height: 100vh;
+  padding: 40px 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  transition: 0.3s;
+}
 
+/* Toggle button */
+.theme-toggle {
+  display: block;
+  margin: 0 auto 20px;
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  background: #e0e5ec;
+  box-shadow: 4px 4px 8px #a3b1c6, -4px -4px 8px #ffffff;
+}
+
+/* LIGHT MODE (default neumorphism) */
+.todo-container {
+  width: 420px;
+  margin: auto;
+  padding: 25px;
+  border-radius: 20px;
+  background: #e0e5ec;
+  box-shadow: 
+    10px 10px 20px #a3b1c6,
+    -10px -10px 20px #ffffff;
+  transition: 0.3s;
+}
+
+.title {
+  text-align: center;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.todo-input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  background: #e0e5ec;
+  box-shadow: inset 6px 6px 10px #a3b1c6,
+              inset -6px -6px 10px #ffffff;
+}
+
+.add-btn {
+  border: none;
+  border-radius: 12px;
+  padding: 10px 16px;
+  background: #e0e5ec;
+  box-shadow: 6px 6px 12px #a3b1c6,
+              -6px -6px 12px #ffffff;
+}
+
+.todo-item {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  background: #e0e5ec;
+  box-shadow: 6px 6px 12px #a3b1c6,
+              -6px -6px 12px #ffffff;
+}
+
+.todo-text {
+  flex: 1;
+}
+
+.completed {
+  text-decoration: line-through;
+  color: gray;
+}
+
+/* DARK MODE */
+.todo-container.dark {
+  background: #1e1e2f;
+  box-shadow: 
+    10px 10px 20px #141421,
+    -10px -10px 20px #2a2a3d;
+}
+
+.todo-container.dark .title {
+  color: #fff;
+}
+
+.todo-container.dark .todo-input {
+  background: #1e1e2f;
+  color: white;
+  box-shadow: inset 6px 6px 10px #141421,
+              inset -6px -6px 10px #2a2a3d;
+}
+
+.todo-container.dark .add-btn {
+  background: #1e1e2f;
+  color: white;
+  box-shadow: 6px 6px 12px #141421,
+              -6px -6px 12px #2a2a3d;
+}
+
+.todo-container.dark .todo-item {
+  background: #1e1e2f;
+  color: white;
+  box-shadow: 6px 6px 12px #141421,
+              -6px -6px 12px #2a2a3d;
+}
+
+.todo-container.dark .edit-btn,
+.todo-container.dark .delete-btn {
+  background: #1e1e2f;
+  color: white;
+  box-shadow: 4px 4px 8px #141421,
+              -4px -4px 8px #2a2a3d;
+}
 /* Title */
 .title {
   text-align: center;

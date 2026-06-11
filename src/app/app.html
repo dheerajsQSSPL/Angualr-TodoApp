@@ -1,13 +1,11 @@
 <h2 class="title">Todo App</h2>
-
-<div class="todo-container">
+<button class="theme-toggle" (click)="toggleTheme()">
+  {{ isDark() ? '☀️ Light' : '🌙 Dark' }}
+</button>
+<div class="todo-container" [class.dark]="isDark()">
   <div class="input-section">
-    <input
-      class="todo-input"
-      placeholder="Write Something..."
-      [value]="newTodo()"
-      (input)="newTodo.set($event.target.value)"
-    />
+    <input class="todo-input" placeholder="Write Something..." [value]="newTodo()"
+      (input)="newTodo.set($event.target.value)" />
 
     <button class="add-btn" (click)="addTodo()">{{btn()}}</button>
   </div>
@@ -16,23 +14,19 @@
 
   <ul class="todo-list">
     @for(todo of todos(); track $index){
-      <li class="todo-item">
-        <span class="index">{{$index + 1}}</span>
+    <li class="todo-item">
+      <span class="index">{{$index + 1}}</span>
 
-        <span
-          class="todo-text"
-          (click)="toggleTodo($index)"
-          [class.completed]="todo.done"
-        >
-          {{todo.text}}
-        </span>
-<button class="edit-btn" (click)="editTodo($index)">
-          Edit
-        </button>
-        <button class="delete-btn" (click)="deleteTodo($index)">
-          Delete
-        </button>
-      </li>
+      <span class="todo-text" (click)="toggleTodo($index)" [class.completed]="todo.done">
+        {{todo.text}}
+      </span>
+      <button class="edit-btn" (click)="editTodo($index)">
+        Edit
+      </button>
+      <button class="delete-btn" (click)="deleteTodo($index)">
+        Delete
+      </button>
+    </li>
     }
   </ul>
 </div>
