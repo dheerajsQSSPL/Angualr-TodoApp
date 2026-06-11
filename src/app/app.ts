@@ -9,13 +9,27 @@ import { RouterOutlet } from '@angular/router';
 })
 export class App {
   newTodo = signal('')
-
+  btn = signal('Add')
   todos = signal<{ text: string, done: boolean }[]>([])
-
+  editIndex = signal<number>(Number(-1))
   addTodo() {
     const text = this.newTodo().trim();
 
     if (text === '') {
+      return;
+    }
+    if (this.btn() === 'Edit') {
+      if (this.editIndex() === -1) {
+        this.btn.set('Add')
+        return;
+      }
+      this.todos.update(list =>
+        list.map((item, i) =>
+          i === this.editIndex() ?
+            { ...item, text: text } : item
+        )
+      )
+      this.btn.set('Add')
       return;
     }
 
@@ -31,9 +45,16 @@ export class App {
       ))
   }
 
-  deleteTodo(index:number){
-    this.todos.update(list => 
-      list.filter((_,i) => i !== index)
+  deleteTodo(index: number) {
+    this.todos.update(list =>
+      list.filter((_, i) => i !== index)
     )
+  }
+
+  editTodo(index: number) {
+    this.btn.set('Edit')
+    this.editIndex.set(Number(index))
+    const text = this.todos().find((_, i) => i === index)?.text || '';
+    this.newTodo.set(text);
   }
 }

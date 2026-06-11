@@ -9,7 +9,7 @@
       (input)="newTodo.set($event.target.value)"
     />
 
-    <button class="add-btn" (click)="addTodo()">Add</button>
+    <button class="add-btn" (click)="addTodo()">{{btn()}}</button>
   </div>
 
   <hr />
@@ -26,7 +26,9 @@
         >
           {{todo.text}}
         </span>
-
+<button class="edit-btn" (click)="editTodo($index)">
+          Edit
+        </button>
         <button class="delete-btn" (click)="deleteTodo($index)">
           Delete
         </button>

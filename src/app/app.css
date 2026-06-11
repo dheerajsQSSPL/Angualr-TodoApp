@@ -105,3 +105,19 @@
 .delete-btn:hover {
   background: #a71d2a;
 }
+
+/* Edit button */
+.edit-btn {
+  background: #ffc107; /* amber/yellow */
+  border: none;
+  color: #212529;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-right: 8px;
+  transition: 0.3s;
+}
+
+.edit-btn:hover {
+  background: #e0a800;
+}
